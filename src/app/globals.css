@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-navy-900;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-navy-950;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2;
+  }
+
+  img,
+  video {
+    @apply max-w-full;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  /* Slim, branded scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eef3fb;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b3c8eb;
+    border-radius: 999px;
+    border: 2px solid #eef3fb;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #85a3d9;
+  }
+}
+
+/* ---------- Reusable building blocks ---------- */
+@layer components {
+  /* Layout */
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold-600;
+  }
+  .section-title {
+    @apply font-display text-3xl font-semibold text-navy-900 sm:text-4xl;
+  }
+  .gold-rule {
+    @apply mt-4 h-1 w-16 rounded-full bg-gold-gradient;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-navy-900 text-white shadow-premium hover:-translate-y-0.5 hover:bg-navy-800;
+  }
+  .btn-gold {
+    @apply btn bg-gold-gradient text-navy-950 shadow-premium hover:-translate-y-0.5 hover:brightness-105;
+  }
+  .btn-outline {
+    @apply btn border border-navy-900/20 text-navy-900 hover:bg-navy-900 hover:text-white;
+  }
+  .btn-outline-light {
+    @apply btn border border-white/40 text-white hover:bg-white hover:text-navy-900;
+  }
+  .btn-danger {
+    @apply btn bg-coral-500 text-white hover:bg-coral-600;
+  }
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  /* Forms */
+  .label {
+    @apply mb-1.5 block text-xs font-semibold text-navy-700;
+  }
+  .input {
+    @apply w-full rounded-xl border border-navy-100 bg-white px-4 py-2.5 text-sm text-ink transition placeholder:text-slate-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/30 disabled:cursor-not-allowed disabled:bg-mist;
+  }
+  .field-error {
+    @apply mt-1 text-xs font-medium text-coral-600;
+  }
+
+  /* Cards and surfaces */
+  .card {
+    @apply rounded-2xl border border-navy-100/70 bg-white shadow-card;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:shadow-premium;
+  }
+  .glass {
+    @apply border border-white/20 bg-white/10 backdrop-blur-md;
+  }
+
+  /* Small labels */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+  .badge-verified {
+    @apply badge bg-teal-500 text-white;
+  }
+  .badge-pending {
+    @apply badge bg-gold-300 text-navy-950;
+  }
+  .badge-approved {
+    @apply badge bg-emerald-500 text-white;
+  }
+  .badge-rejected {
+    @apply badge bg-coral-500 text-white;
+  }
+  .badge-correction {
+    @apply badge bg-violet-500 text-white;
+  }
+
+  /* Loading placeholder */
+  .skeleton {
+    @apply animate-shimmer rounded-md bg-gradient-to-r from-slate-100 via-slate-200 to-slate-100 bg-[length:200%_100%];
+  }
+
+  /* Client-logo strip: pause when the visitor hovers */
+  .marquee-pause:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- Small helpers ---------- */
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Respect visitors who turn animations off on their device */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

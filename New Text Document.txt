@@ -1,0 +1,51 @@
+
+import mongoose from "mongoose";
+import { createClient } from "@supabase/supabase-js";
+
+async function testConnections() {
+  console.log("\n===== PRIME ESTATES CONNECTION TEST =====\n");
+
+  // 1. MongoDB Atlas
+  try {
+    if (!process.env.MONGODB_URI) {
+      throw new Error("MONGODB_URI is missing from .env.local");
+    }
+
+    await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000,
+    });
+
+    console.log("SUCCESS: MongoDB Atlas connected!");
+  } catch (error) {
+    console.error("FAILED: MongoDB connection:", error.message);
+  } finally {
+    if (mongoose.connection.readyState !== 0) {
+      await mongoose.disconnect();
+    }
+  }
+
+  // 2. Supabase Storage
+  try {
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+    if (!supabaseUrl || !supabaseKey) {
+      throw new Error("Supabase URL or secret key is missing");
+    }
+
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    const { data, error } = await supabase.storage.listBuckets();
+
+    if (error) throw error;
+
+    console.log("SUCCESS: Supabase connected!");
+    console.log("Storage buckets:", data.map(bucket => bucket.name));
+  } catch (error) {
+    console.error("FAILED: Supabase connection:", error.message);
+  }
+
+  console.log("\n===== TEST COMPLETED =====\n");
+}
+
+testConnections();
